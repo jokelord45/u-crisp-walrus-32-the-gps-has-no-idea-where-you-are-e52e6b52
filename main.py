@@ -12,8 +12,10 @@ def main() -> None:
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
+    text = LINE.strip()
+    assert 1 <= len(text) <= 200
     with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
+        handle.write(text + "\n")
     print(path)
 
 
